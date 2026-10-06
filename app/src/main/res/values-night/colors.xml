@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray">#A0A0A0</color>
+    <color name="sos_color">#FF4B88</color>
+    <color name="sos_dark">#E03E75</color>
+    <color name="sos_light">#FF88B2</color>
+
+    <!-- Day/Night Dynamic Colors -->
+    <color name="bg_page">#FF121212</color>
+    <color name="bg_card">#FF1E1E1E</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFB0B0B0</color>
+    <color name="input_bg">#FF2C2C2C</color>
+    <color name="input_text">#FFFFFFFF</color>
+    <color name="input_hint">#FF888888</color>
+</resources>

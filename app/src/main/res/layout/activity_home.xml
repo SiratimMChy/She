@@ -6,81 +6,66 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="horizontal"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <!-- Main Content Layout -->
-    <LinearLayout
+    <!-- App Bar with Toolbar -->
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:background="@color/sos_color">
 
-        <!-- App Bar with Toolbar -->
-        <com.google.android.material.appbar.AppBarLayout
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/sos_color">
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/sos_color"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
 
-            <androidx.appcompat.widget.Toolbar
-                android:id="@+id/toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:background="@color/sos_color"
-                app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+            <!-- Menu Button -->
+            <ImageButton
+                android:id="@+id/ib_menu"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="start"
+                android:layout_marginStart="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/menu_button_description"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:src="@drawable/menu" />
 
-                <!-- Menu Button -->
-                <ImageButton
-                    android:id="@+id/ib_menu"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:layout_gravity="start"
-                    android:layout_marginStart="0dp"
-                    android:background="@android:color/transparent"
-                    android:contentDescription="@string/menu_button_description"
-                    android:minWidth="48dp"
-                    android:minHeight="48dp"
-                    android:src="@drawable/menu" />
+            <!-- Center Title -->
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/pacifico_regular"
+                android:text="@string/she"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </androidx.appcompat.widget.Toolbar>
 
-                <!-- Center Title -->
-                <TextView
-                    android:id="@+id/tv_title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:fontFamily="@font/pacifico_regular"
-                    android:text="@string/she"
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-            </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
 
-        </com.google.android.material.appbar.AppBarLayout>
+    <!-- Fragment Container -->
+    <FrameLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
 
-        <!-- Fragment Container -->
-        <FrameLayout
-            android:id="@+id/container"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"/>
-
-        <!-- Bottom Navigation -->
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/BtnNv"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#FF4B88"
-            app:itemTextColor="@color/black"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/nav_items"/>
-    </LinearLayout>
-
-    <!-- Navigation Drawer -->
-    <com.google.android.material.navigation.NavigationView
-        android:id="@+id/navigation_view"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        app:menu="@menu/drawer_items"
-        app:headerLayout="@layout/drawer_header"
-        android:layout_gravity="start"/>
+    <!-- Bottom Navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/BtnNv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/sos_color"
+        app:itemIconTint="@color/white"
+        app:itemTextColor="@color/white"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/nav_items"/>
 
 </LinearLayout>

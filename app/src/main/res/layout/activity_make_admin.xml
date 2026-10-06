@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg_page"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -19,19 +21,19 @@
             android:layout_marginEnd="8dp"
             android:background="@android:color/transparent"
             android:src="@drawable/back"
+            app:tint="@color/text_primary"
             tools:ignore="TouchTargetSizeCheck,SpeakableTextPresentCheck" />
 
         <TextView
-            android:layout_width="250dp"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
-            android:gravity="center|top"
+            android:gravity="center"
             android:text="User List"
-            android:textAlignment="center"
-            android:textColor="@color/black"
-            android:textSize="20sp"
+            android:textColor="@color/sos_color"
+            android:textSize="22sp"
             android:textStyle="bold" />
     </LinearLayout>
-
 
     <ProgressBar
         android:id="@+id/progressBar"
@@ -43,6 +45,7 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_marginTop="8dp"
         tools:ignore="SpeakableTextPresentCheck">
 
         <LinearLayout

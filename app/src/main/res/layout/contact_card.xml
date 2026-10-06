@@ -1,51 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:padding="8dp"
-    android:background="@android:color/white"
-    android:elevation="2dp">
+    android:orientation="vertical"
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:orientation="horizontal"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/txtName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/black"
-            android:text="Name"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+        <!-- Avatar Icon -->
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/user_icon"
+            app:tint="@color/sos_color"
+            android:padding="4dp"
+            android:background="@drawable/rounded_corner"
+            android:backgroundTint="#20FF4B88"
+            android:contentDescription="@string/app_name" />
 
-        <TextView
-            android:id="@+id/txtNumber"
-            android:layout_width="wrap_content"
+        <!-- Name and Phone -->
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Phone Number"
-            android:textColor="@color/black"
-            android:textSize="16sp" />
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="6dp">
+
+            <TextView
+                android:id="@+id/txtName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:text="Name"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Phone Number"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Actions: Call & Delete -->
+        <Button
+            android:id="@+id/btnCall"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:minWidth="72dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="Call"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:background="@drawable/rounded_corner"
+            android:backgroundTint="#4CAF50"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:minWidth="72dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/rounded_corner"
+            android:backgroundTint="#F44336"
+            android:text="Delete"
+            android:textColor="@color/white" />
+
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btnCall"
-        android:layout_width="85dp"
-        android:layout_height="50dp"
-        android:text="Call"
-        android:textSize="14sp"
-        android:background="@android:color/holo_green_light"
-        android:layout_marginStart="8dp"/>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/input_bg"
+        android:layout_marginTop="4dp" />
 
-    <Button
-        android:id="@+id/btnDelete"
-        android:layout_width="85dp"
-        android:layout_height="50dp"
-        android:textSize="14sp"
-        android:layout_marginStart="8dp"
-        android:background="@android:color/holo_red_dark"
-        android:text="Delete"
-        android:textColor="#FFFFFF" />
 </LinearLayout>

@@ -1,7 +1,9 @@
 package com.example.she;
 
 import android.Manifest;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Bundle;
 import android.telephony.SmsManager;
 import android.view.LayoutInflater;
@@ -14,7 +16,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -27,6 +28,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.net.URLEncoder;
 import java.util.ArrayList;
 
 public class Message extends Fragment {
@@ -133,9 +135,32 @@ public class Message extends Fragment {
             }
             smsManager.sendTextMessage(phoneNumber, null, message, null, null);
             Toast.makeText(requireContext(), "SMS sent successfully!", Toast.LENGTH_SHORT).show();
-            etMessage.setText(""); // Clear the EditText
+            etMessage.setText("");
         } catch (Exception e) {
             Toast.makeText(requireContext(), "SMS failed to send: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void sendWhatsApp(String phoneNumber) {
+        String message = etMessage.getText().toString();
+
+        if (message.isEmpty()) {
+            Toast.makeText(requireContext(), "Please enter a message", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        try {
+            String formattedNumber = phoneNumber.replaceAll("[^0-9]", "");
+            if (formattedNumber.startsWith("01")) {
+                formattedNumber = "88" + formattedNumber;
+            }
+
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            String url = "https://api.whatsapp.com/send?phone=" + formattedNumber + "&text=" + URLEncoder.encode(message, "UTF-8");
+            intent.setData(Uri.parse(url));
+            startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(requireContext(), "WhatsApp is not installed or failed to open", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -172,6 +197,7 @@ public class Message extends Fragment {
             holder.tvNumber.setText(contact.getPhoneNumber());
 
             holder.btnSendSMS.setOnClickListener(v -> sendSMS(contact.getPhoneNumber()));
+            holder.btnSendWhatsApp.setOnClickListener(v -> sendWhatsApp(contact.getPhoneNumber()));
         }
 
         @Override
@@ -182,13 +208,14 @@ public class Message extends Fragment {
         class ContactViewHolder extends RecyclerView.ViewHolder {
 
             TextView tvName, tvNumber;
-            Button btnSendSMS;
+            Button btnSendSMS, btnSendWhatsApp;
 
             public ContactViewHolder(@NonNull View itemView) {
                 super(itemView);
                 tvName = itemView.findViewById(R.id.txtName);
                 tvNumber = itemView.findViewById(R.id.txtNumber);
                 btnSendSMS = itemView.findViewById(R.id.btnSendSMS);
+                btnSendWhatsApp = itemView.findViewById(R.id.btnSendWhatsApp);
             }
         }
     }

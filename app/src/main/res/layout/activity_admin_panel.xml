@@ -1,77 +1,95 @@
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:fillViewport="true"
+    android:background="@color/bg_page">
 
-
-    <TextView
-        android:id="@+id/adminTitle"
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="0dp"
-        android:text="Admin Panel"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:background="@color/sos_color"
-        android:textColor="@color/black" />
-
-    <ImageView
-        android:id="@+id/adminImage"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/adminTitle"
-        android:layout_marginTop="30dp"
-        android:src="@drawable/adminpanel"
-        android:visibility="visible" />
-
-    <Button
-        android:id="@+id/makeAdminBtn"
-        android:layout_width="250dp"
         android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/adminImage"
-        android:layout_marginTop="50dp"
-        android:background="@drawable/rounded_corner"
-        android:backgroundTint="#00BCD4"
-        android:padding="12dp"
-        android:text="Make Admin"
-        android:textColor="#000000"
-        android:textSize="18sp" />
+        android:paddingBottom="24dp">
 
-    <Button
-        android:id="@+id/addPoliceStationBtn"
-        android:layout_width="250dp"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/makeAdminBtn"
-        android:layout_marginTop="20dp"
-        android:background="@drawable/rounded_corner"
-        android:backgroundTint="#00BCD4"
-        android:padding="12dp"
-        android:text="Add Police Station"
-        android:textColor="@color/black"
-        android:textSize="18sp"
-        tools:ignore="HardcodedText" />
+        <TextView
+            android:id="@+id/adminTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_centerHorizontal="true"
+            android:text="Admin Panel"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:background="@color/sos_color"
+            android:textColor="@color/white"
+            android:padding="12dp" />
 
+        <ImageView
+            android:id="@+id/adminImage"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/adminTitle"
+            android:layout_marginTop="24dp"
+            android:src="@drawable/adminpanel"
+            app:tint="@color/sos_color"
+            android:contentDescription="@string/app_name"
+            android:visibility="visible" />
 
-    <Button
-        android:id="@+id/logoutBtn"
-        android:layout_width="250dp"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/addPoliceStationBtn"
-        android:layout_marginTop="20dp"
-        android:background="@drawable/rounded_corner"
-        android:backgroundTint="#00BCD4"
-        android:padding="12dp"
-        android:text="Logout"
-        android:textColor="#000000"
-        android:textSize="18sp"
-        tools:ignore="HardcodedText" />
+        <Button
+            android:id="@+id/makeAdminBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/adminImage"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/rounded_corner"
+            android:backgroundTint="@color/sos_color"
+            android:padding="12dp"
+            android:text="Make Admin"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
-</RelativeLayout>
+        <Button
+            android:id="@+id/addPoliceStationBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/makeAdminBtn"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/rounded_corner"
+            android:backgroundTint="@color/sos_color"
+            android:padding="12dp"
+            android:text="Add Police Station"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+        <Button
+            android:id="@+id/logoutBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/addPoliceStationBtn"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/rounded_corner"
+            android:backgroundTint="@color/gray"
+            android:padding="12dp"
+            android:text="Logout"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+    </RelativeLayout>
+</ScrollView>

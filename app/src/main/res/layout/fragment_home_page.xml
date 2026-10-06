@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -5,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/bg_page"
     tools:context=".HomePage">
 
     <!-- FrameLayout to hold other fragments or views -->
@@ -25,9 +26,9 @@
         android:layout_height="149dp"
         android:layout_centerInParent="true"
         android:background="@drawable/sos_button"
-        android:backgroundTint="#F34E86"
+        android:backgroundTint="@color/sos_color"
         android:text="@string/sos"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/white"
         android:padding="12dp"
         android:layout_marginTop="16dp"
         android:textSize="24sp"
@@ -42,6 +43,5 @@
         android:indeterminate="true"
         android:visibility="gone"
         android:theme="@style/Widget.AppCompat.ProgressBar" />
-
 
 </RelativeLayout>

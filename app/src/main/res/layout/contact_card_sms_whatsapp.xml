@@ -4,9 +4,9 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="@android:color/white"
+    android:background="@color/bg_card"
     android:layout_marginBottom="8dp"
-    android:elevation="4dp">
+    android:elevation="1dp">
 
     <TextView
         android:id="@+id/txtName"
@@ -14,7 +14,8 @@
         android:layout_height="wrap_content"
         android:text="@string/name"
         android:textSize="18sp"
-        android:textColor="@color/black" />
+        android:textColor="@color/text_primary"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/txtNumber"
@@ -22,23 +23,39 @@
         android:layout_height="wrap_content"
         android:text="@string/phone_number"
         android:textSize="16sp"
-        android:textColor="@color/black"
+        android:textColor="@color/text_secondary"
         android:layout_marginTop="4dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="8dp">
+        android:layout_marginTop="12dp">
 
         <Button
             android:id="@+id/btnSendSMS"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@android:color/holo_green_light"
+            android:background="@drawable/rounded_corner"
+            android:backgroundTint="@color/sos_color"
             android:text="@string/send_sms"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:textStyle="bold"
             android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnSendWhatsApp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/rounded_corner"
+            android:backgroundTint="#25D366"
+            android:text="WhatsApp"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 </LinearLayout>

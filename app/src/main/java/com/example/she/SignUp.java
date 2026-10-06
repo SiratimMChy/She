@@ -3,11 +3,8 @@ package com.example.she;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.text.method.HideReturnsTransformationMethod;
-import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -29,11 +26,10 @@ public class SignUp extends AppCompatActivity {
     private FirebaseAuth mAuth;
     private DatabaseReference databaseReference;
 
-    private EditText signupUser, signupEmail, signupPass, signupCpass, signupMobile;
+    private EditText signupUser, signupEmail, signupPass, signupMobile;
     private Button signupButton;
     private TextView loginText;
     private ProgressBar progressBar;
-    private CheckBox showPasswordCheckBox;
 
     private static final Pattern NAME_PATTERN = Pattern.compile("^[a-zA-Z. ]{3,20}$");
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9_.+-]+@[a-zA-Z]+\\.[a-zA-Z]{2,}$");
@@ -51,26 +47,10 @@ public class SignUp extends AppCompatActivity {
         signupUser = findViewById(R.id.SUserEditTextId);
         signupEmail = findViewById(R.id.SEmailEditTextId);
         signupPass = findViewById(R.id.SPassEditTextId);
-        signupCpass = findViewById(R.id.SCpassEditTextId);
         signupMobile = findViewById(R.id.SMobEditTextId);
         signupButton = findViewById(R.id.SignupBtn);
         progressBar = findViewById(R.id.progressBar);
         loginText = findViewById(R.id.LoginText);
-        showPasswordCheckBox = findViewById(R.id.showPasswordCheckBox);
-
-
-        showPasswordCheckBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                signupPass.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
-                signupCpass.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
-            } else {
-                signupPass.setTransformationMethod(PasswordTransformationMethod.getInstance());
-                signupCpass.setTransformationMethod(PasswordTransformationMethod.getInstance());
-            }
-            signupPass.setSelection(signupPass.getText().length());
-            signupCpass.setSelection(signupCpass.getText().length());
-        });
-
 
         loginText.setOnClickListener(view -> {
             Intent intent = new Intent(SignUp.this, Login.class);
@@ -82,49 +62,47 @@ public class SignUp extends AppCompatActivity {
             String email = signupEmail.getText().toString().trim();
             String mobile = signupMobile.getText().toString().trim();
             String password = signupPass.getText().toString();
-            String confirmPassword = signupCpass.getText().toString();
 
-
-            if (!validateInputs(username, email, mobile, password, confirmPassword)) {
+            if (!validateInputs(username, email, mobile, password)) {
                 return;
             }
 
             progressBar.setVisibility(View.VISIBLE);
 
             mAuth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(task -> {
-                        progressBar.setVisibility(View.GONE);
-                        if (task.isSuccessful()) {
-                            FirebaseUser user = mAuth.getCurrentUser();
-                            if (user != null) {
-                                user.sendEmailVerification().addOnCompleteListener(emailTask -> {
-                                    if (emailTask.isSuccessful()) {
+                progressBar.setVisibility(View.GONE);
+                if (task.isSuccessful()) {
+                    FirebaseUser user = mAuth.getCurrentUser();
+                    if (user != null) {
+                        user.sendEmailVerification().addOnCompleteListener(emailTask -> {
+                            if (emailTask.isSuccessful()) {
 
-                                        saveUserToDatabase(user.getUid(), username, email, mobile);
+                                saveUserToDatabase(user.getUid(), username, email, mobile);
 
-                                        Toast.makeText(SignUp.this, "Verification email sent. Please check your inbox.", Toast.LENGTH_LONG).show();
-                                        Intent intent = new Intent(SignUp.this, Login.class);
-                                        startActivity(intent);
-                                        finish();
-                                    } else {
-                                        Toast.makeText(SignUp.this, "Failed to send verification email: " + emailTask.getException().getMessage(), Toast.LENGTH_SHORT).show();
-                                    }
-                                });
-                            }
-                        } else {
-                            Exception e = task.getException();
-                            if (e instanceof FirebaseAuthUserCollisionException) {
-                                Toast.makeText(SignUp.this, "Email already in use.", Toast.LENGTH_SHORT).show();
-                            } else if (e instanceof FirebaseAuthWeakPasswordException) {
-                                Toast.makeText(SignUp.this, "Password must be at least 6 characters.", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(SignUp.this, "Verification email sent. Please check your inbox.", Toast.LENGTH_LONG).show();
+                                Intent intent = new Intent(SignUp.this, Login.class);
+                                startActivity(intent);
+                                finish();
                             } else {
-                                Toast.makeText(SignUp.this, "Authentication Failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(SignUp.this, "Failed to send verification email: " + emailTask.getException().getMessage(), Toast.LENGTH_SHORT).show();
                             }
-                        }
-                    });
+                        });
+                    }
+                } else {
+                    Exception e = task.getException();
+                    if (e instanceof FirebaseAuthUserCollisionException) {
+                        Toast.makeText(SignUp.this, "Email already in use.", Toast.LENGTH_SHORT).show();
+                    } else if (e instanceof FirebaseAuthWeakPasswordException) {
+                        Toast.makeText(SignUp.this, "Password must be at least 6 characters.", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(SignUp.this, "Authentication Failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
         });
     }
 
-    private boolean validateInputs(String username, String email, String mobile, String password, String confirmPassword) {
+    private boolean validateInputs(String username, String email, String mobile, String password) {
         if (TextUtils.isEmpty(username) || !NAME_PATTERN.matcher(username).matches()) {
             signupUser.setError("Invalid Name: Use 3-20 letters and dots only.");
             signupUser.requestFocus();
@@ -149,11 +127,6 @@ public class SignUp extends AppCompatActivity {
             return false;
         }
 
-        if (!password.equals(confirmPassword)) {
-            signupCpass.setError("Passwords do not match.");
-            signupCpass.requestFocus();
-            return false;
-        }
         return true;
     }
 
@@ -168,8 +141,7 @@ public class SignUp extends AppCompatActivity {
         });
     }
 
-
-    public class User {
+    public static class User {
         public String username;
         public String email;
         public String mobile;
