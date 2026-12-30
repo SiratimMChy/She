@@ -36,7 +36,7 @@ import java.util.ArrayList;
 public class HomePage extends Fragment {
 
     private static final int SMS_PERMISSION_CODE = 1;
-    private static final int LOCATION_PERMISSION_CODE = 2;
+    private static final int LOCATION_PERMISSION_REQUEST_CODE = 2;
     private static final String EMERGENCY_CONTACTS_NODE = "EmergencyContacts";
     private static final String SOS_MESSAGE = "I need help! Please reach out to me immediately.";
 
@@ -179,18 +179,24 @@ public class HomePage extends Fragment {
         if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.SEND_SMS}, SMS_PERMISSION_CODE);
         } else if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_CODE);
+            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
         } else {
+            LiveLocationService.startTracking(requireContext());
+            String baseUrl = getString(R.string.live_map_base_url);
+            if (!baseUrl.endsWith("/")) {
+                baseUrl += "/";
+            }
+            String liveMapUrl = baseUrl + "?userId=" + currentUserId;
             locationClient.getLastLocation().addOnSuccessListener(location -> {
                 String locationMessage = SOS_MESSAGE;
                 if (location != null) {
-                    locationMessage += "\nLocation: https://www.google.com/maps?q=" + location.getLatitude() + "," + location.getLongitude();
+                    locationMessage += "\nLive Map: " + liveMapUrl + "\nPin: https://www.google.com/maps?q=" + location.getLatitude() + "," + location.getLongitude();
                 } else {
-                    locationMessage += "\nLocation: Not available";
+                    locationMessage += "\nLive Map: " + liveMapUrl;
                 }
                 sendMessageToContacts(locationMessage);
             }).addOnFailureListener(e -> {
-                sendMessageToContacts(SOS_MESSAGE + "\nLocation: Not available");
+                sendMessageToContacts(SOS_MESSAGE + "\nLive Map: " + liveMapUrl);
                 Toast.makeText(requireContext(), "Failed to fetch location", Toast.LENGTH_SHORT).show();
             });
         }
@@ -211,10 +217,15 @@ public class HomePage extends Fragment {
 
         for (EmergencyContactsActivity.EmergencyContact contact : contactList) {
             try {
-                smsManager.sendTextMessage(contact.getPhoneNumber(), null, message, null, null);
+                if (message.length() > 160) {
+                    ArrayList<String> parts = smsManager.divideMessage(message);
+                    smsManager.sendMultipartTextMessage(contact.getPhoneNumber(), null, parts, null, null);
+                } else {
+                    smsManager.sendTextMessage(contact.getPhoneNumber(), null, message, null, null);
+                }
                 Toast.makeText(requireContext(), "SOS sent to " + contact.getName(), Toast.LENGTH_SHORT).show();
             } catch (Exception e) {
-                Toast.makeText(requireContext(), "Failed to send SOS to " + contact.getName(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), "Failed to send SOS: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -229,12 +240,16 @@ public class HomePage extends Fragment {
             } else {
                 Toast.makeText(requireContext(), "SMS permission denied. Cannot send SOS", Toast.LENGTH_SHORT).show();
             }
-        } else if (requestCode == LOCATION_PERMISSION_CODE) {
+        } else if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 sendSOSWithLocation();
             } else {
                 Toast.makeText(requireContext(), "Location permission denied. Sending SOS without location", Toast.LENGTH_SHORT).show();
-                sendMessageToContacts(SOS_MESSAGE + "\nLocation: Not available");
+                String baseUrl = getString(R.string.live_map_base_url);
+                if (!baseUrl.endsWith("/")) {
+                    baseUrl += "/";
+                }
+                sendMessageToContacts(SOS_MESSAGE + "\nLive Map: " + baseUrl + "?userId=" + currentUserId);
             }
         }
     }

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body, #map { width: 100%; height: 100%; background: #e2e8f0; overflow: hidden; }
+
+    .beacon-wrapper {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .beacon-pulse {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 75, 136, 0.28);
+      animation: beaconWave 2s ease-out infinite;
+    }
+
+    @keyframes beaconWave {
+      0% { transform: scale(0.5); opacity: 0.9; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .beacon-arrow-ring {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ff4b88;
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s ease;
+    }
+
+    .beacon-heading {
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 7px solid #ffffff;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script>
+    const map = L.map("map", {
+      zoomControl: false,
+      attributionControl: false
+    }).setView([23.8103, 90.4125], 15);
+
+    const layers = {
+      normal: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }),
+      satellite: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 })
+    };
+
+    let activeLayer = layers.normal.addTo(map);
+    let followUser = true;
+    let marker = null;
+    let accuracyCircle = null;
+    const trailGlow = L.polyline([], { color: "#ff4b88", weight: 10, opacity: 0.25, lineCap: "round" }).addTo(map);
+    const trailLine = L.polyline([], { color: "#ff4b88", weight: 4, opacity: 0.95, lineCap: "round" }).addTo(map);
+
+    const userIcon = L.divIcon({
+      className: "",
+      html: '<div class="beacon-wrapper"><div class="beacon-pulse"></div><div id="beaconArrow" class="beacon-arrow-ring"><div class="beacon-heading"></div></div></div>',
+      iconSize: [44, 44],
+      iconAnchor: [22, 22]
+    });
+
+    map.on("dragstart", () => {
+      followUser = false;
+    });
+
+    function setMapType(mode) {
+      const target = mode === "satellite" ? layers.satellite : layers.normal;
+      if (target === activeLayer) return;
+      map.removeLayer(activeLayer);
+      activeLayer = target.addTo(map);
+    }
+
+    function recenterMap() {
+      followUser = true;
+      if (marker) {
+        map.setView(marker.getLatLng(), Math.max(map.getZoom(), 17), { animate: true });
+      }
+    }
+
+    function updateUserLocation(lat, lng, bearing, accuracy, trailPoints) {
+      const latLng = [lat, lng];
+
+      if (!marker) {
+        marker = L.marker(latLng, { icon: userIcon }).addTo(map);
+        accuracyCircle = L.circle(latLng, {
+          radius: accuracy > 0 ? accuracy : 15,
+          color: "#ff4b88",
+          fillColor: "#ff4b88",
+          fillOpacity: 0.12,
+          weight: 1
+        }).addTo(map);
+        map.setView(latLng, 17);
+      } else {
+        marker.setLatLng(latLng);
+        if (accuracyCircle) {
+          accuracyCircle.setLatLng(latLng);
+          accuracyCircle.setRadius(accuracy > 0 ? accuracy : 15);
+        }
+        if (followUser) {
+          map.panTo(latLng, { animate: true, duration: 0.5 });
+        }
+      }
+
+      const arrowEl = document.getElementById("beaconArrow");
+      if (arrowEl && bearing !== undefined && bearing !== null && !isNaN(bearing)) {
+        arrowEl.style.transform = "rotate(" + Math.round(bearing) + "deg)";
+      }
+
+      if (Array.isArray(trailPoints) && trailPoints.length >= 2) {
+        trailGlow.setLatLngs(trailPoints);
+        trailLine.setLatLngs(trailPoints);
+      }
+    }
+  </script>
+</body>
+</html>

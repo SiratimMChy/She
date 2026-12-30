@@ -66,4 +66,5 @@
     <string name="enter_your_message">Enter your message</string>
 
     <string name="stop_sharing">Stop Sharing</string>
+    <string name="live_map_base_url">https://siratimmchy.github.io/she-live-map/</string>
 </resources>
